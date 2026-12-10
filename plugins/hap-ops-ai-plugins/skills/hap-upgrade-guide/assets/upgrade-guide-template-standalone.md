@@ -141,35 +141,43 @@ fi
 
 #### 2. 来自 v{版本号}：创建 MongoDB 数据库（仅开启 MongoDB 认证时执行）
 
-> 单机模式下 MongoDB 默认未开启认证，仅在自定义过开启 MongoDB 连接认证的情况下执行此步骤
-
-1. 进入存储组件容器：
+内置 MongoDB 在宿主机进入已核对名称的存储组件容器。外置 MongoDB 按实际地址、端口和认证库登录。
 
 ```bash
-docker exec -it $(docker ps | grep mingdaoyun-sc | awk '{print $1}') bash
+docker exec -it '实际存储组件容器名' bash
 ```
 
-2. 在容器内，使用含 `admin` 角色的用户登录 MongoDB（将 `用户名` 和 `密码` 替换为实际信息）：
+在容器里用管理员账号登录，按提示输入密码。
 
 ```bash
-mongo -u 用户名 -p 密码 --authenticationDatabase admin
+mongo -u '实际管理员用户名' --authenticationDatabase admin -p
 ```
 
-3. 依次为以下各库执行创建命令（将 `用户名` 和 `密码` 替换为与其他库一致的认证信息）：
+每库独立认证时，在 Mongo Shell 内按来源版本逐库执行。用户名和密码与现有 HAP 业务库保持一致。用户已存在时核对权限。以下代码块按本次数据库清单逐库填充。
 
-**创建 `{库名1}` 库**（{vX.X.X} 要求）
+**创建 `{库名}` 库（v{来源版本}）**
 
 ```javascript
-use {库名1}
-db.createUser({ user: "用户名", pwd: "密码", roles: [{ role: "readWrite", db: "{库名1}" }] })
+use {库名}
+db.createUser({
+  user: "业务用户名",
+  pwd: "业务密码",
+  roles: [{ role: "readWrite", db: "{库名}" }]
+})
 ```
 
-**创建 `{库名2}` 库**（{vX.X.X} 要求）
+所有库共用一个账号时，在该账号的认证库为现有 HAP 用户补对应库的 `readWrite` 权限。
 
-```javascript
-use {库名2}
-db.createUser({ user: "用户名", pwd: "密码", roles: [{ role: "readWrite", db: "{库名2}" }] })
-```
+<!-- 本次单机升级涉及预置文件时保留本节。按单机升级说明填写适用性、内容及实际来源版本。 -->
+#### N. 来自 v{版本号}：按存储方式更新预置文件
+
+| 存储方式 | 对应做法 | 本次单机升级 |
+| --- | --- | --- |
+| 集群 File V1 内置文件存储 | `fileInit` | {本次适用性} |
+| 集群 File V2 MinIO / S3 文件服务 | 支持时使用 `s3fileInit` | {本次适用性} |
+| 已接入外部 S3、OSS、COS、OBS 等 | 按 `bucketName` 映射上传预置文件 | {本次适用性} |
+
+{展开官方单机说明中的适用分支。刷新预置文件时按四个目录与目标 Bucket 的映射上传。切换存储时另说明源 Bucket 到目标 Bucket 的已有附件迁移。}
 
 #### 3. 来自 v{版本号}：存储组件升级
 

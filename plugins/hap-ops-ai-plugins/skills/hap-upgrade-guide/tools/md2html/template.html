@@ -274,20 +274,23 @@ document.querySelectorAll('.copy-btn').forEach(function(btn) {
 // 下载资源表格复制按钮（保留每条 URL 原有的单独复制按钮）
 (function() {
   function copyAllText(text, success) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(success);
-      return;
+    function fallback() {
+      var input = document.createElement('textarea');
+      input.value = text;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.focus();
+      input.select();
+      var copied = document.execCommand('copy');
+      document.body.removeChild(input);
+      if (copied) success();
     }
-    var input = document.createElement('textarea');
-    input.value = text;
-    input.style.position = 'fixed';
-    input.style.opacity = '0';
-    document.body.appendChild(input);
-    input.focus();
-    input.select();
-    document.execCommand('copy');
-    document.body.removeChild(input);
-    success();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(success, fallback);
+    } else {
+      fallback();
+    }
   }
   document.querySelectorAll('table').forEach(function(table) {
     var header = table.querySelector('thead tr');
@@ -306,7 +309,7 @@ document.querySelectorAll('.copy-btn').forEach(function(btn) {
         var link = cells[1].querySelector('a');
         content.push(cells[0].textContent.trim() + '\n' + (link ? link.href : cells[1].textContent.trim()));
       });
-      copyAllText(content.join('\n'), function() {
+      copyAllText(content.join('\n\n'), function() {
         btn.textContent = '已复制全部链接';
         btn.classList.add('copied');
         setTimeout(function() { btn.textContent = '复制全部下载链接'; btn.classList.remove('copied'); }, 1600);

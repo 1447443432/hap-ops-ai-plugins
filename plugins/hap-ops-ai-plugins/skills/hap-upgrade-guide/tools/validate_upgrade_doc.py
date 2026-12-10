@@ -184,18 +184,16 @@ def main() -> int:
     # “检查资源”必须遵守 WorkBuddy 的单机/集群固定结构。
     try:
         resource_start = lines.index("### 5. 检查资源")
-        resource_end = next(
-            (i for i in range(resource_start + 1, len(lines)) if re.match(r"^###? ", lines[i])),
-            len(lines),
-        )
-        resource_text = "\n".join(lines[resource_start:resource_end])
         if args.mode == "single":
-            actual_bullets = [
-                line.strip() for line in lines[resource_start:resource_end]
-                if line.strip().startswith("-") and line.strip() != "---"
-            ]
-            if actual_bullets != ["- 确保磁盘空间充足（建议预留 40GB 以上）"]:
-                errors.append("单机检查资源必须且只能保留磁盘空间充足这一项")
+            resource_end = next(
+                (i for i in range(resource_start + 1, len(lines)) if lines[i] == "## 升级步骤"),
+                len(lines),
+            )
+            resource_lines = [line.rstrip() for line in lines[resource_start + 1:resource_end] if line.strip()]
+            if resource_lines[-1:] == ["---"]:
+                resource_lines.pop()
+            if resource_lines != ["- 确保磁盘空间充足（建议预留 40GB 以上）"]:
+                errors.append("单机检查资源必须且只能保留磁盘空间充足这一项，随后进入升级步骤")
             forbidden_single_extras = (
                 "升级操作通用注意事项",
                 "离线资源核验建议",
@@ -209,6 +207,10 @@ def main() -> int:
                 if f"### {heading}" in lines:
                     errors.append(f"单机文档禁止出现模板外扩展章节：{heading}")
         else:
+            resource_end = next(
+                (i for i in range(resource_start + 1, len(lines)) if re.match(r"^###? ", lines[i])),
+                len(lines),
+            )
             required_bullets = [
                 "- 确认各节点磁盘空间充足",
                 "- 确认控制节点可正常执行 `kubectl` 命令",

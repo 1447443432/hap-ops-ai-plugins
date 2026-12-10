@@ -103,14 +103,12 @@ bash -c "$(curl -fsSL https://pdpublic.mingdao.com/private-deployment/data/prese
 - 以该官方页面“预置文件包”实际返回的文件名和 URL 为准。当前页面对应 v7.3.0 的实际资源为：`https://pdpublic.mingdao.com/private-deployment/source/7.3.0/file_init.tar.gz`
 - `{版本号}` 取升级路径中含 fileInit 操作的**最高版本号**（不带 `v` 前缀）；生成前必须重新访问并验证同一 URL，禁止凭记忆拼接旧的 `preset_file` 地址。
 
-### 离线场景
-1. 提前下载官方页面实际返回的 `file_init.tar.gz`，并上传至服务器。
-2. 在集群模式按 file 版本判断：内置存储（file v1）执行 `source /entrypoint-cluster.sh && fileInit`；MinIO/S3（file v2）执行 `source /entrypoint-cluster.sh && s3fileInit`。
-3. 外部对象存储（S3 标准协议）：最终文档仅提供官方 OSS 配置页链接，不在 HAP 容器或 config Pod 内生成初始化、bucket 上传或 endpoint 配置命令。
+### 按部署和存储模式执行
 
-### 联网场景
-- 内置存储或 MinIO/S3 标准对象存储：在相应容器或 config Pod 内执行 `fileInit` / `s3fileInit`，按官方说明自动获取预置文件。
-- 外部对象存储：最终文档仅保留官方 OSS 配置页链接；不生成上传命令。
+- 单机按动作版本的单机升级说明判断。当它仅要求外部对象存储更新预置文件时，按 `s3-config.json` 的 `bucketName` 上传包内四个目录中的内容，保留相对路径。内置存储和单机默认 MinIO 跳过该项。已有附件的 Bucket 到 Bucket 迁移适用于切换存储。
+- 集群 File V1 使用 `source /entrypoint-cluster.sh && fileInit`。集群 File V2 在对应部署支持时使用 `source /entrypoint-cluster.sh && s3fileInit`。外部对象存储保留官方 OSS 配置页链接。
+- 离线所需文件包使用本次核验的官方链接。
+
 
 ---
 
