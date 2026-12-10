@@ -212,7 +212,7 @@ tools/md2html/md2html(.exe) -input {Markdown文件路径} -output {HTML输出路
 
 > 当用户指定使用非 MySQL 关系型数据库时，升级后操作中的 DDL 执行命令需替换为对应数据库的命令行工具。以下为各数据库的连接命令模板。
 >
-> **DDL 内容来源**：通过本次官方对外公开的数据库变更 SQL 页面获取：`https://meihua.mingdao.com/public/view/6a59bb1b3b43b911ab153690`（仅在路径确实包含关系型数据库 DDL 时读取），**禁止**使用旧文档、缓存或 MySQL DDL 冒充其他数据库语法。
+> **DDL 内容来源**：通过本次官方对外公开的数据库变更 SQL 页面获取：`https://www.mingdao.com/public/view/6a59bb1b3b43b911ab153690?showHeader=false`（仅在路径确实包含关系型数据库 DDL 时读取），**禁止**使用旧文档、缓存或 MySQL DDL 冒充其他数据库语法。
 
 ### 达梦 DM
 

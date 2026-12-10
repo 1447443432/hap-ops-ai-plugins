@@ -56,7 +56,7 @@ description: >-
 
 当升级详情要求执行关系型数据库 DDL，或用户明确指定了 OceanBase、达梦、人大金仓等非 MySQL 数据库时，必须使用本次官方对外公开的数据库变更 SQL 页面，不得从旧文档、缓存或记忆补全 SQL：
 
-- 官方数据库变更 SQL 页面：`https://meihua.mingdao.com/public/view/6a59bb1b3b43b911ab153690`
+- 官方数据库变更 SQL 页面：`https://www.mingdao.com/public/view/6a59bb1b3b43b911ab153690?showHeader=false`
 - 只在路径中确实存在关系型数据库 DDL 时读取该页面；无 DDL 的版本不读取。
 - 选择页面中与 HAP 版本和数据库类型匹配的 SQL。OceanBase 使用 MySQL 兼容模式的 `obclient` 执行；不得把 `mysql` 命令、HAP 容器入口或 config Pod 入口套用到 OceanBase。
 - 文档必须保留该官方页面的完整裸 URL；连接地址、端口、租户、用户名和密码使用现场占位符，并明确执行前替换。
