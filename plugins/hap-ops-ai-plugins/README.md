@@ -9,6 +9,7 @@
 - `skills/hap-delivery-docs/`：HAP 私有部署交付文档套件生成。
 - `skills/hap-deployment-troubleshooter/`：HAP 私有部署故障排查和实战案例。
 - `skills/hap-mongodb-slowlog-analysis/`：MongoDB 4.4.x 慢日志分析、索引建议和命令生成。
+- `skills/hap-vulnerability-reporting/`：漏扫报表对账、组件整改和离线交互 HTML。
 - `skills/mdis-browser-visual-check/`：MDIS 页面主题、可读性与响应式布局的浏览器视觉自测。
 - `skills/mdis-issue-log/`：维护 MDIS 问题记录、排查证据和验证状态。
 - `skills/mdis-theme-maintenance/`：维护 MDIS 页面和控件的深浅主题一致性。

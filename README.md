@@ -16,6 +16,7 @@
 - `hap-delivery-docs`：HAP 私有部署交付文档套件生成。
 - `hap-deployment-troubleshooter`：HAP 私有部署故障排查和实战案例分析。
 - `hap-mongodb-slowlog-analysis`：MongoDB 4.4.x 慢日志分析、索引建议和命令生成。
+- `hap-vulnerability-reporting`：整理主机、Web 和弱口令扫描报表，生成漏洞查询与组件整改 HTML。
 - `mdis-browser-visual-check`：MDIS 页面主题、可读性与响应式布局的浏览器视觉自测。
 - `mdis-issue-log`：维护 MDIS 问题记录、排查证据和验证状态。
 - `hap-upgrade-issue-log`：维护 HAP 升级文档生成、模板约束和 HTML 输出的问题记录。
