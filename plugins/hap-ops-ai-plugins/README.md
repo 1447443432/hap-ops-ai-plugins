@@ -11,7 +11,7 @@
 - `skills/hap-mongodb-slowlog-analysis/`：MongoDB 4.4.x 慢日志分析、索引建议和命令生成。
 - `skills/hap-vulnerability-reporting/`：漏扫报表对账、组件整改和离线交互 HTML。
 - `skills/mdis-browser-visual-check/`：MDIS 页面主题、可读性与响应式布局的浏览器视觉自测。
-- `skills/mdis-issue-log/`：维护 MDIS 问题记录、排查证据和验证状态。
+- `skills/issue-log/`：通用项目问题记录，按项目和场景维护既有日志，包含 MDIS 与 HAP 升级问题。
 - `skills/mdis-theme-maintenance/`：维护 MDIS 页面和控件的深浅主题一致性。
 - `skills/github-image-workflow-builder/`：多架构 GitHub Actions 镜像构建、推送和 Release 工作流。
 - `skills/nginx-https-cert-rotation/`：Nginx HTTPS 证书更换、校验和回滚手册。
@@ -28,6 +28,6 @@
 
 ```powershell
 python -X utf8 -m json.tool plugins/hap-ops-ai-plugins/.codex-plugin/plugin.json | Out-Null
-python -X utf8 "$env:USERPROFILE/.codex/skills/.system/skill-creator/scripts/quick_validate.py" plugins/hap-ops-ai-plugins/skills/mdis-theme-maintenance
+python -X utf8 "$env:USERPROFILE/.codex/skills/.system/skill-creator/scripts/quick_validate.py" plugins/hap-ops-ai-plugins/skills/issue-log
 codex plugin add hap-ops-ai-plugins@personal
 ```
