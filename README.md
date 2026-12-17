@@ -12,6 +12,7 @@
 
 - `hap-upgrade-guide`：HAP 私有部署升级咨询、兼容性核验和升级文档生成。
 - `hap-private-document-release`：HAP Private Document 构建、发布申请和结果核验。
+- `ops-image-release`：OPS 镜像发布，支持 Jenkins 构建、hap-cli 查重、确认后登记及离线镜像核验。
 - `hap-delivery-docs`：HAP 私有部署交付文档套件生成。
 - `hap-deployment-troubleshooter`：HAP 私有部署故障排查和实战案例分析。
 - `hap-mongodb-slowlog-analysis`：MongoDB 4.4.x 慢日志分析、索引建议和命令生成。

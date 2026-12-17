@@ -1,0 +1,4 @@
+interface:
+  display_name: "OPS 镜像发布"
+  short_description: "从 Jenkins 构建 OPS 镜像，在明道云登记并核验离线镜像状态"
+  default_prompt: "使用 $ops-image-release 预览 OPS 镜像发布计划，不连接外部系统。"
